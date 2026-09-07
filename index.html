@@ -10,13 +10,23 @@
 
     <div class="app-container">
         <h1>Pushdown Automaton Visualizer</h1>
-        <p class="subtitle">Visualize context-free grammar parsing step-by-step</p>
+        <p class="subtitle">Language: L = {aⁿbⁿ | n ≥ 0} step-by-step</p>
         
+        <div class="preset-section">
+            <span class="preset-label">Presets:</span>
+            <button onclick="loadPreset('aaabbb')" class="btn-chip">aaabbb</button>
+            <button onclick="loadPreset('aabb')" class="btn-chip">aabb</button>
+            <button onclick="loadPreset('aab')" class="btn-chip">aab (Fail)</button>
+            <button onclick="loadPreset('ba')" class="btn-chip">ba (Fail)</button>
+        </div>
+
         <div class="input-section">
             <input type="text" id="inputString" placeholder="Enter string (e.g., aaabbb)">
             <div class="button-group">
                 <button onclick="initPDA()" class="btn btn-primary">Initialize</button>
-                <button onclick="step()" class="btn btn-secondary">Step Forward</button>
+                <button id="step-btn" onclick="step()" class="btn btn-secondary">Step</button>
+                <button id="play-btn" onclick="toggleAutoPlay()" class="btn btn-secondary">Auto Run</button>
+                <button onclick="resetPDA()" class="btn btn-danger">Reset</button>
             </div>
         </div>
 
@@ -26,7 +36,6 @@
         </div>
 
         <div class="visualization-grid">
-            
             <div class="visual-box stack-box">
                 <h3 class="section-title">Stack Memory</h3>
                 <div id="stack" class="stack-container"></div>
@@ -40,7 +49,6 @@
                     <p id="status-message">Ready</p>
                 </div>
             </div>
-            
         </div>
     </div>
 
